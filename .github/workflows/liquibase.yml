@@ -26,9 +26,12 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate changelog syntax
-        uses: docker://liquibase/liquibase:latest
-        with:
-          args: --changelog-file=changelog.yml validate
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/liquibase/changelog" \
+            -w /liquibase/changelog \
+            liquibase/liquibase:latest \
+            --changeLogFile=changelog.yml validate
 
   sql-files-check:
     name: SQL Files Check
